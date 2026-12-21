@@ -46,7 +46,8 @@
     },
     "extra": {
         "oxid-nova": {
-            "module": "OxidNova\\Domain\\Catalog\\CatalogModule"
+            "module": "OxidNova\\Domain\\Catalog\\CatalogModule",
+            "container-dump": "tests/container-dump.php"
         }
     }
 }

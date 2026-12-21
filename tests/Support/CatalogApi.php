@@ -50,4 +50,12 @@ final readonly class CatalogApi
 
         return $adapter->handle(new ApiRequest($path, $query));
     }
+
+    /**
+     * @param array<string, string> $query
+     */
+    public function page(string $operation, array $query = []): Page
+    {
+        return Page::of($this->call($operation, $query));
+    }
 }

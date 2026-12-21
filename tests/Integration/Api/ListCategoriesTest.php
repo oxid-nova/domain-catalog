@@ -20,18 +20,24 @@ final class ListCategoriesTest extends TestCase
         $seed = new Seed($connection);
         $seed->category('shoes');
         $id = $seed->category('sneakers', 'shoes', 3);
-        $connection->insert('catalog_category_texts', ['category_id' => $id, 'language' => 'de', 'name' => 'Turnschuhe']);
+        $german = ['category_id' => $id, 'language' => 'de', 'name' => 'Turnschuhe'];
+        $connection->insert('catalog_category_texts', $german);
 
         $result = CatalogApi::on($connection)->call('listCategories');
 
         self::assertSame(200, $result->status);
-        self::assertSame([
+        self::assertEquals([
             'data' => [
-                ['key' => 'shoes', 'parent_key' => null, 'name' => ['en' => 'Category shoes'], 'position' => 0],
+                [
+                    'key' => 'shoes',
+                    'parent_key' => null,
+                    'name' => (object) ['en' => 'Category shoes'],
+                    'position' => 0,
+                ],
                 [
                     'key' => 'sneakers',
                     'parent_key' => 'shoes',
-                    'name' => ['de' => 'Turnschuhe', 'en' => 'Category sneakers'],
+                    'name' => (object) ['de' => 'Turnschuhe', 'en' => 'Category sneakers'],
                     'position' => 3,
                 ],
             ],
@@ -49,15 +55,15 @@ final class ListCategoriesTest extends TestCase
         $api = CatalogApi::on($connection);
         CatalogDatabase::takeStatements();
 
-        $first = $api->call('listCategories', ['limit' => '2'])->body;
+        $first = $api->page('listCategories', ['limit' => '2']);
         $statements = CatalogDatabase::takeStatements();
-        $second = $api->call('listCategories', ['limit' => '2', 'cursor' => (string) $first['next_cursor']])->body;
-        $third = $api->call('listCategories', ['limit' => '2', 'cursor' => (string) $second['next_cursor']])->body;
+        $second = $api->page('listCategories', ['limit' => '2', 'cursor' => (string) $first->next]);
+        $third = $api->page('listCategories', ['limit' => '2', 'cursor' => (string) $second->next]);
 
-        self::assertSame(['a', 'b'], array_column($first['data'], 'key'));
-        self::assertSame(['c', 'd'], array_column($second['data'], 'key'));
-        self::assertSame(['e'], array_column($third['data'], 'key'));
-        self::assertNull($third['next_cursor']);
+        self::assertSame(['a', 'b'], $first->column('key'));
+        self::assertSame(['c', 'd'], $second->column('key'));
+        self::assertSame(['e'], $third->column('key'));
+        self::assertNull($third->next);
         self::assertCount(2, $statements, implode("\n", $statements));
     }
 

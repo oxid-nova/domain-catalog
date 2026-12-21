@@ -31,11 +31,11 @@ final class ListProductsTest extends TestCase
     {
         $api = CatalogApi::on(self::catalogWith(3));
 
-        $exact = $api->call('listProducts', ['limit' => '3'])->body;
+        $exact = $api->page('listProducts', ['limit' => '3']);
         $empty = CatalogApi::on(CatalogDatabase::migrated())->call('listProducts')->body;
 
-        self::assertCount(3, $exact['data']);
-        self::assertNull($exact['next_cursor']);
+        self::assertCount(3, $exact->items);
+        self::assertNull($exact->next);
         self::assertSame(['data' => [], 'next_cursor' => null], $empty);
     }
 
@@ -47,14 +47,14 @@ final class ListProductsTest extends TestCase
     {
         $connection = self::catalogWith(6);
         $api = CatalogApi::on($connection);
-        $first = $api->call('listProducts', ['limit' => '3'])->body;
+        $first = $api->page('listProducts', ['limit' => '3']);
 
         $connection->update('catalog_products', ['updated_at' => '2026-12-21 09:00:00'], ['sku' => 'P-2']);
         $connection->update('catalog_products', ['updated_at' => '2026-12-21 09:00:00'], ['sku' => 'P-5']);
         (new Seed($connection))->product('P-NEW');
-        [$rest] = self::allPages($api, ['limit' => '3', 'cursor' => (string) $first['next_cursor']]);
+        [$rest] = self::allPages($api, ['limit' => '3', 'cursor' => (string) $first->next]);
 
-        self::assertSame(['P-1', 'P-2', 'P-3'], array_column($first['data'], 'sku'));
+        self::assertSame(['P-1', 'P-2', 'P-3'], $first->column('sku'));
         self::assertSame(['P-4', 'P-5', 'P-6', 'P-NEW'], $rest);
     }
 
@@ -72,8 +72,8 @@ final class ListProductsTest extends TestCase
         [$skus] = self::allPages($api, ['limit' => '2', 'category' => 'shoes']);
 
         self::assertSame(['P-1', 'P-3', 'P-5'], $skus);
-        self::assertSame([], $api->call('listProducts', ['category' => 'empty'])->body['data']);
-        self::assertSame([], $api->call('listProducts', ['category' => 'no-such-category'])->body['data']);
+        self::assertSame([], $api->page('listProducts', ['category' => 'empty'])->items);
+        self::assertSame([], $api->page('listProducts', ['category' => 'no-such-category'])->items);
     }
 
     /**
@@ -133,15 +133,16 @@ final class ListProductsTest extends TestCase
         yield 'limit that is no number' => [['limit' => 'many'], 'limit'];
         yield 'cursor that the platform did not give' => [['cursor' => 'abc'], 'cursor'];
         yield 'time without a zone' => [['updated_since' => '2026-12-05 12:00:00'], 'updated_since'];
-        yield 'cursor of another filter' => [['cursor' => 'eyJpZCI6M30', 'updated_since' => '2026-12-05T12:00:00Z'], 'cursor'];
+        $filtered = ['cursor' => 'eyJpZCI6M30', 'updated_since' => '2026-12-05T12:00:00Z'];
+        yield 'cursor of a list without the filter by update time' => [$filtered, 'cursor'];
     }
 
     public function testDefaultPageHas100Products(): void
     {
-        $page = CatalogApi::on(self::catalogWith(101))->call('listProducts')->body;
+        $page = CatalogApi::on(self::catalogWith(101))->page('listProducts');
 
-        self::assertCount(100, $page['data']);
-        self::assertIsString($page['next_cursor']);
+        self::assertCount(100, $page->items);
+        self::assertNotNull($page->next);
     }
 
     /**
@@ -192,11 +193,11 @@ final class ListProductsTest extends TestCase
         $skus = [];
         $pages = 0;
         do {
-            $page = $api->call('listProducts', $query)->body;
-            $skus = [...$skus, ...array_column((array) $page['data'], 'sku')];
-            $query['cursor'] = (string) $page['next_cursor'];
+            $page = $api->page('listProducts', $query);
+            $skus = [...$skus, ...$page->column('sku')];
+            $query['cursor'] = (string) $page->next;
             $pages++;
-        } while ($page['next_cursor'] !== null && $pages < 50);
+        } while ($page->next !== null && $pages < 50);
 
         return [$skus, $pages];
     }
