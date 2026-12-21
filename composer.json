@@ -7,10 +7,18 @@
         {
             "type": "vcs",
             "url": "https://github.com/oxid-nova/quality"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/oxid-nova/kernel-contracts"
         }
     ],
     "require": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "doctrine/dbal": "^4.6",
+        "doctrine/migrations": "^3.10",
+        "oxid-nova/kernel-contracts": "dev-sprint-10-catalog as 0.3.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0"
     },
     "require-dev": {
         "oxid-nova/quality": "^1.0"
@@ -35,5 +43,10 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "oxid-nova": {
+            "module": "OxidNova\\Domain\\Catalog\\CatalogModule"
+        }
     }
 }
