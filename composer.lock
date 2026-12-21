@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "30e3f453c79aed2c661998953cc3ca28",
+    "content-hash": "12ef97973b05f5aaf614493df265bc82",
     "packages": [
         {
             "name": "doctrine/dbal",
@@ -1793,16 +1793,16 @@
         },
         {
             "name": "oxid-nova/quality",
-            "version": "1.6.0",
+            "version": "dev-sprint-11-user",
             "source": {
                 "type": "git",
                 "url": "https://github.com/oxid-nova/quality.git",
-                "reference": "f6ca7697bb393f3251efad5c65318876680e7a60"
+                "reference": "369d6a0a52cb6853e27b7e2f3e2e29dcb094f9b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/oxid-nova/quality/zipball/f6ca7697bb393f3251efad5c65318876680e7a60",
-                "reference": "f6ca7697bb393f3251efad5c65318876680e7a60",
+                "url": "https://api.github.com/repos/oxid-nova/quality/zipball/369d6a0a52cb6853e27b7e2f3e2e29dcb094f9b5",
+                "reference": "369d6a0a52cb6853e27b7e2f3e2e29dcb094f9b5",
                 "shasum": ""
             },
             "require": {
@@ -1834,10 +1834,10 @@
             ],
             "description": "Shared quality gate of the oxid-nova packages: rule sets, the gate script, the dependency gate and the repository template.",
             "support": {
-                "source": "https://github.com/oxid-nova/quality/tree/1.6.0",
+                "source": "https://github.com/oxid-nova/quality/tree/sprint-11-user",
                 "issues": "https://github.com/oxid-nova/quality/issues"
             },
-            "time": "2026-12-18T18:04:30+00:00"
+            "time": "2026-12-21T15:39:39+00:00"
         },
         {
             "name": "pdepend/pdepend",
@@ -4064,9 +4064,18 @@
             "published-time": "2025-12-08T11:19:39+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "oxid-nova/quality",
+            "version": "dev-sprint-11-user",
+            "alias": "1.7.0",
+            "alias_normalized": "1.7.0.0"
+        }
+    ],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "oxid-nova/quality": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
