@@ -58,7 +58,8 @@ final class GetProductTest extends TestCase
 
     /**
      * The contract gives a type to each optional field and does not permit null for it: a value that the
-     * product does not have is left out. An empty JSON object stays an object.
+     * product does not have is left out, also a description without a text (a localized text has one
+     * language or more). An empty JSON object stays an object.
      */
     public function testProductWithoutOptionalValuesLeavesThemOut(): void
     {
@@ -72,7 +73,6 @@ final class GetProductTest extends TestCase
             'parent_sku' => null,
             'active' => false,
             'name' => (object) ['en' => 'Product PLAIN-1'],
-            'description' => new stdClass(),
             'categories' => [],
             'attributes' => new stdClass(),
             'media' => [],

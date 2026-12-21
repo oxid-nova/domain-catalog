@@ -133,6 +133,9 @@ final class ListProductsTest extends TestCase
         yield 'limit that is no number' => [['limit' => 'many'], 'limit'];
         yield 'cursor that the platform did not give' => [['cursor' => 'abc'], 'cursor'];
         yield 'time without a zone' => [['updated_since' => '2026-12-05 12:00:00'], 'updated_since'];
+        yield 'month that does not exist' => [['updated_since' => '2026-13-01T00:00:00Z'], 'updated_since'];
+        yield 'day that does not exist' => [['updated_since' => '2026-02-31T00:00:00Z'], 'updated_since'];
+        yield 'hour that does not exist' => [['updated_since' => '2026-02-01T25:00:00Z'], 'updated_since'];
         $filtered = ['cursor' => 'eyJpZCI6M30', 'updated_since' => '2026-12-05T12:00:00Z'];
         yield 'cursor of a list without the filter by update time' => [$filtered, 'cursor'];
     }
