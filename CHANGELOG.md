@@ -2,7 +2,7 @@
 
 All changes of `oxid-nova/domain-catalog` that ship. Versions follow semantic versioning.
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-12-21
 
 - The module `CatalogModule` with the module interface `Catalog` (products and categories, read only).
 - Tables `catalog_products`, `catalog_product_texts`, `catalog_product_attributes`, `catalog_product_media`,

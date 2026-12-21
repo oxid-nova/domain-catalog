@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1115d91134476a1778ca9ea41b697b96",
+    "content-hash": "30e3f453c79aed2c661998953cc3ca28",
     "packages": [
         {
             "name": "doctrine/dbal",
@@ -361,16 +361,16 @@
         },
         {
             "name": "oxid-nova/kernel-contracts",
-            "version": "dev-sprint-10-catalog",
+            "version": "0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/oxid-nova/kernel-contracts.git",
-                "reference": "196552933f19543da5efff22fb72c030a067aec7"
+                "reference": "2663c093e5d8593f05de4a1cc9177dadedf5507a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/oxid-nova/kernel-contracts/zipball/196552933f19543da5efff22fb72c030a067aec7",
-                "reference": "196552933f19543da5efff22fb72c030a067aec7",
+                "url": "https://api.github.com/repos/oxid-nova/kernel-contracts/zipball/2663c093e5d8593f05de4a1cc9177dadedf5507a",
+                "reference": "2663c093e5d8593f05de4a1cc9177dadedf5507a",
                 "shasum": ""
             },
             "require": {
@@ -418,10 +418,10 @@
             ],
             "description": "PHP interfaces between the kernel and the domain modules.",
             "support": {
-                "source": "https://github.com/oxid-nova/kernel-contracts/tree/sprint-10-catalog",
+                "source": "https://github.com/oxid-nova/kernel-contracts/tree/0.3.0",
                 "issues": "https://github.com/oxid-nova/kernel-contracts/issues"
             },
-            "time": "2026-12-21T09:35:03+00:00"
+            "time": "2026-12-21T12:59:34+00:00"
         },
         {
             "name": "psr/cache",
@@ -4064,18 +4064,9 @@
             "published-time": "2025-12-08T11:19:39+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "oxid-nova/kernel-contracts",
-            "version": "dev-sprint-10-catalog",
-            "alias": "0.3.0",
-            "alias_normalized": "0.3.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "oxid-nova/kernel-contracts": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

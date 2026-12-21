@@ -17,7 +17,7 @@
         "php": "^8.4",
         "doctrine/dbal": "^4.6",
         "doctrine/migrations": "^3.10",
-        "oxid-nova/kernel-contracts": "dev-sprint-10-catalog as 0.3.0",
+        "oxid-nova/kernel-contracts": "^0.3",
         "symfony/dependency-injection": "^7.4 || ^8.0"
     },
     "require-dev": {
