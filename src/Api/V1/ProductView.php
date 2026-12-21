@@ -21,6 +21,7 @@ final class ProductView
     public static function from(Product $product): array
     {
         $optional = [
+            'description' => $product->description === [] ? null : (object) $product->description,
             'ean' => $product->details->ean,
             'weight_g' => $product->details->weightInGrams,
             'tax_class' => $product->details->taxClass,
@@ -31,11 +32,10 @@ final class ProductView
             'parent_sku' => $product->parentSku,
             'active' => $product->active,
             'name' => (object) $product->name,
-            'description' => (object) $product->description,
             'categories' => $product->categories,
             'attributes' => (object) $product->details->attributes,
             'media' => $product->details->media,
-            ...array_filter($optional, static fn (int|string|null $value): bool => $value !== null),
+            ...array_filter($optional, static fn (object|int|string|null $value): bool => $value !== null),
             'updated_at' => $product->updatedAt->format(DateTimeInterface::ATOM),
         ];
     }

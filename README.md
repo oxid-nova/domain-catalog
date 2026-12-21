@@ -20,7 +20,8 @@ API adapters. The package requires `oxid-nova/kernel-contracts` only.
 - `listProducts` without the filter `updated_since` gives the products in the order of their creation; a change
   between two pages moves no product. With the filter the order is the update time, then the creation: a
   product that changes again while the client reads comes again later.
-- The cursor is a text that only the module reads. A cursor is valid for the same filters only.
+- The cursor is a text that only the module reads. The client sends a cursor together with the filters of the
+  page before. The module does not check that: with other filters the pages are not one list.
 - The module has no write path yet: the bulk import is the next step. The tables have no foreign keys; the
   write path decides on them.
 

@@ -50,10 +50,12 @@ final readonly class ListProducts implements ApiOperation
         if ($time === null) {
             return null;
         }
-        if (preg_match(self::TIME, $time) !== 1) {
+        $parsed = preg_match(self::TIME, $time) === 1 ? date_create_immutable($time) : false;
+        // PHP moves a date that does not exist (31 February) to a later day: the text must stay the same.
+        if ($parsed === false || $parsed->format('Y-m-d\TH:i:s') !== substr($time, 0, 19)) {
             throw InvalidRequest::parameter('updated_since', 'use ISO 8601 with a time zone.');
         }
 
-        return (new DateTimeImmutable($time))->setTimezone(new DateTimeZone('UTC'));
+        return $parsed->setTimezone(new DateTimeZone('UTC'));
     }
 }

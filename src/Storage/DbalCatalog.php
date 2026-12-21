@@ -52,7 +52,9 @@ final readonly class DbalCatalog implements Catalog
             ->andWhere('p.updated_at >= :since')
             ->setParameter('since', $filter->updatedSince->format(self::TIME));
         if ($after?->updatedAt !== null) {
-            $query->andWhere('(p.updated_at > :at OR (p.updated_at = :at AND p.id > :id))')
+            // The first condition gives the index its start: no engine takes it from the OR.
+            $query->andWhere('p.updated_at >= :at')
+                ->andWhere('(p.updated_at > :at OR (p.updated_at = :at AND p.id > :id))')
                 ->setParameter('at', $after->updatedAt->format(self::TIME))
                 ->setParameter('id', $after->id);
         }
